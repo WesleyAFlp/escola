@@ -67,31 +67,42 @@ public class Main {
         System.out.println("=== CADASTRO DE PROFESSOR ===");
 
         // --- 1. Operação CREATE (Criação) ---
-        System.out.print("Digite o nome do professor: ");
+        System.out.print("Digite seu nome: ");
         String professorNome = sc.nextLine();
 
-        System.out.print("Digite o cpf do professor: ");
+        System.out.print("Digite seu cpf: ");
         String professorCpf = sc.nextLine();
 
-        System.out.print("Digite o estado civil do professor: ");
+        System.out.print("Digite seu estado civil: ");
         String professorEstadoCivil = sc.nextLine();
 
-        System.out.print("Digite o email do professor: ");
+        System.out.print("Digite seu email: ");
         String professorEmail = sc.nextLine();
 
-        System.out.print("Digite o estado onde o professor vive: ");
+        System.out.println("Digite a sua senha: ");
+        String professorSenha = sc.nextLine();
+
+        System.out.print("Digite o estado onde vive: ");
         String professorEstado = sc.nextLine();
 
-        System.out.print("Digite a cidade onde o professor vive: ");
+        System.out.print("Digite a cidade onde mora: ");
         String professorCidade = sc.nextLine();
 
-        System.out.print("Digite a especialidade do professor vive: ");
+        System.out.print("Digite sua especialidade: ");
         String professorEspecialidade = sc.nextLine();
 
         // Cria o objeto POO (sem ID, que será gerado pelo BD).
-        Professor novoProfessor = new Professor(professorNome, professorCpf, professorEstadoCivil, professorEmail, professorEstado, professorCidade, professorEspecialidade);
+        Professor novoProfessor = new Professor(professorNome, professorCpf, professorEstadoCivil, professorEmail, professorSenha, professorSenha, professorEstado, professorCidade, professorEspecialidade);
         // Chama o método DAO para persistir o objeto.
-        professorDao.inserir(novoProfessor);
+        professorDao.cadastrar(novoProfessor);
+
+        // LOGIN
+        System.out.println("=== LOGIN ===");
+        System.out.println("Digite o E-mail: ");
+        String email = sc.nextLine();
+        System.out.println("Digite a senha: ");
+        String senha = sc.nextLine();
+        professorDao.login(email, senha);
 
         // --- 2. Operação READ (Leitura/Listagem) ---
         System.out.println("\n--- LISTA DE PROFESSORES ---");

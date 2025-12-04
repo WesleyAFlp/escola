@@ -13,10 +13,40 @@ import java.util.List;
 public class ProfessorDAO {
 
     /**
+     * VERIFICAÇÃO DE EMAIL
+     */
+    public boolean emailExiste(String email){
+        String sql = "SELECT id FROM professores WHERE email = ? LIMIT 1";
+
+        try (Connection conn = Conexao.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+            stmt.setString(1, email);
+
+            ResultSet rs = stmt.executeQuery();
+            return rs.next(); // Email encontrado
+        } catch (Exception e){
+            System.out.println("Erro ao verificar o E-mail: " + e.getMessage());
+            return false;
+        }
+    }
+
+    /**
+     * CADASTRAR COM VERIFICAÇÃO
+     */
+    public boolean cadastrar(Professor professor) {
+        if (emailExiste(professor.getEmail())) {
+            System.out.println("Erro: E-mail já está está cadastrado!");
+            return false;
+        }
+        return inserir(professor);
+    }
+
+    /**
      * CREATE: Insere um novo aluno no BD.
      */
 
-    public void inserir(Professor professor){
+    public boolean inserir(Professor professor){
 
         // Query SQL usa '?' (placeholders) para segurança (PreparedStatement).
         String sql = "INSERT INTO professores (nome, cpf, estado_civil, email, estado, cidade, especialidade) VALUES (?, ?, ?, ?, ?, ?, ?)";
@@ -37,9 +67,11 @@ public class ProfessorDAO {
             stmt.executeUpdate();
 
             System.out.println("Professor cadastrado com sucesso!");
+            return true;
 
         } catch (Exception e) {
             System.out.println("Erro ao inserir: " + e.getMessage());
+            return false;
         }
     }
 
@@ -67,7 +99,7 @@ public class ProfessorDAO {
                         rs.getString("email"), // Pega o valor da coluna 'email'
                         rs.getString("estado"), // Pega o valor da coluna 'estado'
                         rs.getString("cidade"), // Pega o valor da coluna 'cidade'
-                        rs.getString("especialidade") // Pega o valor da coluna 'especialidade'
+                        rs.getString("especialidade") // Pega o valor da coluna 'especialidade' professorEspecialidade))
                 );
                 lista.add(p);
             }
@@ -131,4 +163,38 @@ public class ProfessorDAO {
             System.out.println("Erro ao deletar: " + e.getMessage());
         }
     }
+
+    /**
+     * LOGIN
+     */
+    public Professor login(String email, String senha) {
+        String sql = "SELECT * FROM professor WHERE email = ? AND senha = ? LIMIT 1";
+
+        try (Connection conn = Conexao.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+            stmt.setString(1, email);
+            stmt.setString(2, senha);
+
+            ResultSet rs = stmt.executeQuery();
+
+            if (rs.next()) {
+                return new Professor(
+                        rs.getInt("id"),
+                        rs.getString("nome"),
+                        rs.getString("cpf"),
+                        rs.getString("estado_civil"),
+                        rs.getString("email"),
+                        rs.getString("senha"),
+                        rs.getString("estado"),
+                        rs.getString("cidade")
+                );
+            }
+        }catch (Exception e) {
+            System.out.println("Erro no login: " + e.getMessage());
+        }
+
+        return null;
+    }
+
 }

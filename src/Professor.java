@@ -2,8 +2,6 @@
 // 2. PROFESSOR.java (Entidade/Model)
 // =================================================================
 
-import java.time.LocalDateTime;
-
 /**
  * Entidade Professor (Model).
  * Armazena os dados do professor e segue o princípio do Encapsulamento.
@@ -15,6 +13,7 @@ public class Professor {
     private String cpf;
     private String estadoCivil;
     private String email;
+    private String senha;
     private String estado;
     private String cidade;
     private String especialidade;
@@ -22,11 +21,12 @@ public class Professor {
     /**
      * Construtor para INSERÇÃO (CREATE), onde o ID ainda não existe.
      */
-    public Professor(String nome, String cpf, String estadoCivil, String email,String estado, String cidade, String especialidade){
+    public Professor(String nome, String cpf, String estadoCivil, String email, String senha, String estado, String cidade, String especialidade, String professorEspecialidade){
         this.nome = nome;
         this.cpf = cpf;
         this.estadoCivil = estadoCivil;
         this.email = email;
+        this.senha = senha;
         this.estado = estado;
         this.cidade = cidade;
         this.especialidade = especialidade;
@@ -35,12 +35,13 @@ public class Professor {
     /**
      * Construtor para LEITURA (READ) ou ATUALIZAÇÃO (UPDATE), onde o ID já é conhecido.
      */
-    public Professor(int id, String nome, String cpf, String estadoCivil, String email,String estado, String cidade, String especialidade){
+    public Professor(int id, String nome, String cpf, String estadoCivil, String email, String senha, String estado, String cidade){
         this.id = id;
         this.nome = nome;
         this.cpf = cpf;
         this.estadoCivil = estadoCivil;
         this.email = email;
+        this.senha = senha;
         this.estado = estado;
         this.cidade = cidade;
         this.especialidade = especialidade;
@@ -61,6 +62,9 @@ public class Professor {
     }
     public String getEmail() {
         return email;
+    }
+    public String getSenha(){
+        return senha;
     }
     public String getEstado() {
         return estado;
@@ -87,6 +91,9 @@ public class Professor {
     }
     public void setEmail(String email) {
         this.email = email;
+    }
+    public void setSenha(String senha){
+        this.senha = senha;
     }
     public void setEstado(String estado) {
         this.estado = estado;
